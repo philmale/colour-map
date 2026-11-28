@@ -270,9 +270,12 @@ from 'colour_map.jinja' import
   {%- set colour_map = colours[map] -%}
   {%- if name is none -%}
     {%- set r.v = random_colour(map) | from_json -%}
+  {%- elif name is string and name in colour_map -%}
+    {#- Exact name: a dictionary hit, no search needed -#}
+    {%- set r.v = name -%}
   {%- else -%}
     {%- set name = name|lower -%}
-    {%- for i in colour_map.keys() | list -%}
+    {%- for i in colour_map -%}
       {%- if i|lower == name -%}
         {%- set r.v = i -%}
         {%- break -%}
@@ -324,9 +327,12 @@ from 'colour_map.jinja' import
   {%- set b = rgb[2] -%}
 
   {%- set ns = namespace(best=None, best_d=999999999) -%}
-  {%- for name in colour_map.keys() | list -%}
-    {%- set prgb = hex2rgb(colour_map[name]) | from_json -%}
-    {%- set d = (r-prgb[0])**2 + (g-prgb[1])**2 + (b-prgb[2])**2 -%}
+  {#- Map values are bare 6-digit hex; convert inline rather than
+      through hex2rgb's JSON round trip for every colour -#}
+  {%- for name, h in colour_map.items() -%}
+    {%- set d = (r - (h[0:2]|int(0,16)))**2
+              + (g - (h[2:4]|int(0,16)))**2
+              + (b - (h[4:6]|int(0,16)))**2 -%}
     {%- if d < ns.best_d -%}
       {%- set ns.best_d = d -%}
       {%- set ns.best = name -%}

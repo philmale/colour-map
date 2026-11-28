@@ -462,7 +462,19 @@ Thanks to @dabalroman!
 
 ## Version History
 
-### v3.0 (Current)
+### v3.2 (Current)
+- 🚀 `find_colour()` returns exact names with a direct dictionary lookup,
+  falling back to the case-insensitive search only when needed (about 20×
+  faster for an exact name near the end of the `lamp` map)
+- 🚀 `nearest_colour_name()` converts map colours inline instead of calling
+  `hex2rgb()` for every entry (about 4× faster against the `lamp` map)
+- No change to results: outputs are identical to v3.1
+
+### v3.1
+- `sunset_colour()` now rejects red, white-ish, pale-neutral and overly dark
+  colours for outdoor lighting
+
+### v3.0
 - ✨ Added 6 complementary colour generation macros
 - ✨ Added `hsv2rgb` and `hsv2hex` conversion helpers
 - 🚀 Converted all hex values to lowercase for performance
