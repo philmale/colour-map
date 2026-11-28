@@ -414,7 +414,7 @@ data:
 
 ## Testing
 
-A comprehensive test suite is included: `colours_test_suite.jinja`
+A comprehensive test suite is included: `colours_complete_test_suite.jinja`
 
 Paste into Home Assistant `Developer Tools > Template` to run:
 - **57 basic functionality tests**
@@ -423,12 +423,12 @@ Paste into Home Assistant `Developer Tools > Template` to run:
 
 ### Running Tests
 ```jinja2
-{#- Copy contents of colours_test_suite.jinja -#}
+{#- Copy contents of colours_complete_test_suite.jinja -#}
 {#- Paste into Developer Tools > Template -#}
 {#- View results immediately -#}
 ```
 
-Expected output: **104 tests passed** ✅
+Expected output: **105 tests passed** ✅
 
 ## Technical Details
 
@@ -514,7 +514,9 @@ Created for Home Assistant home automation lighting control.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for detailed version history.
+See [Version History](#version-history) above, and the
+[GitHub releases](https://github.com/philmale/colour-map/releases) for each
+release's notes.
 
 ---
 
